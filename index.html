@@ -4,31 +4,32 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Argon — A browser that wants nothing from you</title>
-  <meta name="description" content="Argon is a 7.85 MB Windows browser that connects to zero servers. No AI, no crypto, no Chrome extension bloat. Built-in ad blocking, userscripts, and nothing else." />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070709' stroke='%23ffffff' stroke-opacity='0.22' stroke-width='2'/%3E%3Ctext x='9' y='18' fill='%23888894' font-family='monospace' font-size='11'%3E18%3C/text%3E%3Ctext x='32' y='45' text-anchor='middle' fill='%23ededf0' font-family='Georgia,serif' font-size='32'%3EAr%3C/text%3E%3C/svg%3E" />
+  <meta name="description" content="Argon is a 3.01 MB Windows browser that connects to zero servers. No AI, no crypto, no Chrome extension bloat. Built-in ad blocking, userscripts, and nothing else." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a0a' stroke='%23ffffff' stroke-opacity='0.18' stroke-width='2'/%3E%3Ctext x='32' y='43' text-anchor='middle' fill='%23f5f5f7' font-family='-apple-system,BlinkMacSystemFont,sans-serif' font-weight='600' font-size='28' letter-spacing='-1'%3EAr%3C/text%3E%3C/svg%3E" />
   <link rel="shortcut icon" type="image/x-icon" href="./assets/argon.ico" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #070709;
-      --bg-elev: #0e0e12;
-      --ink: #ededf0;
-      --ink-muted: rgba(237, 237, 240, 0.54);
-      --ink-dim: rgba(237, 237, 240, 0.32);
-      --line: rgba(255, 255, 255, 0.08);
-      --line-strong: rgba(255, 255, 255, 0.16);
-      --accent: #f4f4f5;
-      --accent-fg: #070709;
+      --bg: #000000;
+      --bg-alt: #0b0b0c;
+      --surface: #141416;
+      --surface-hover: #1c1c1f;
+      --ink: #f5f5f7;
+      --ink-secondary: #a1a1a6;
+      --ink-muted: #6e6e73;
+      --line: rgba(255, 255, 255, 0.1);
+      --line-strong: rgba(255, 255, 255, 0.18);
+      --btn-bg: #f5f5f7;
+      --btn-bg-hover: #ffffff;
+      --btn-ink: #000000;
 
-      --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
-      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI Variable Text", sans-serif;
-      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Segoe UI", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
 
       --ease: cubic-bezier(0.16, 1, 0.3, 1);
-      --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
-      --max-w: 1040px;
+      --max-w: 960px;
     }
 
     *, *::before, *::after {
@@ -41,12 +42,12 @@
       background: var(--bg);
       color: var(--ink);
       font-family: var(--font-sans);
-      font-size: 15px;
-      line-height: 1.6;
+      font-size: 16px;
+      line-height: 1.55;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
-      scroll-behavior: smooth;
       text-rendering: optimizeLegibility;
+      scroll-behavior: smooth;
     }
 
     body {
@@ -56,24 +57,9 @@
       overflow-x: hidden;
     }
 
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 1;
-      opacity: 0.028;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    }
-
-    header, main, footer {
-      position: relative;
-      z-index: 2;
-    }
-
     ::selection {
-      background: rgba(255, 255, 255, 0.16);
-      color: var(--ink);
+      background: #f5f5f7;
+      color: #000000;
     }
 
     a {
@@ -93,21 +79,22 @@
       width: 100%;
       max-width: var(--max-w);
       margin: 0 auto;
-      padding: 0 28px;
+      padding: 0 24px;
     }
 
+    /* Navigation */
     header.site-nav {
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(7, 7, 9, 0.82);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      background: rgba(0, 0, 0, 0.8);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
       border-bottom: 1px solid var(--line);
     }
 
     .nav-inner {
-      height: 62px;
+      height: 52px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -117,64 +104,34 @@
     .brand {
       display: inline-flex;
       align-items: center;
-      gap: 11px;
+      gap: 9px;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--ink);
     }
 
-    .ar-mark {
-      position: relative;
-      width: 30px;
-      height: 30px;
+    .brand-mark {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
       border: 1px solid var(--line-strong);
-      border-radius: 7px;
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: -0.03em;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      transition: border-color 220ms var(--ease), transform 220ms var(--ease);
-    }
-
-    .brand:hover .ar-mark {
-      border-color: rgba(255, 255, 255, 0.34);
-      transform: translateY(-1px);
-    }
-
-    .ar-mark .num {
-      position: absolute;
-      top: 3px;
-      left: 4px;
-      font-family: var(--font-mono);
-      font-size: 7px;
-      line-height: 1;
-      color: var(--ink-dim);
-    }
-
-    .ar-mark .sym {
-      font-size: 12.5px;
-      font-weight: 600;
-      letter-spacing: -0.04em;
-      margin-top: 3px;
-    }
-
-    .brand-label {
-      font-size: 14px;
-      font-weight: 500;
-      letter-spacing: -0.015em;
-    }
-
-    .brand-mass {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--ink-dim);
-      padding-left: 10px;
-      margin-left: 2px;
-      border-left: 1px solid var(--line);
     }
 
     .nav-links {
       display: flex;
       align-items: center;
       gap: 26px;
-      font-size: 13.5px;
-      color: var(--ink-muted);
+      font-size: 13px;
+      color: var(--ink-secondary);
     }
 
     .nav-links a {
@@ -186,248 +143,114 @@
     }
 
     .nav-dl {
-      color: var(--ink) !important;
-      padding: 6px 13px;
-      border: 1px solid var(--line-strong);
+      color: var(--btn-ink) !important;
+      background: var(--btn-bg);
+      padding: 6px 14px;
       border-radius: 999px;
-      font-size: 13px;
-      transition: background 180ms var(--ease), border-color 180ms var(--ease);
+      font-size: 12.5px;
+      font-weight: 500;
+      transition: background 180ms var(--ease);
     }
 
     .nav-dl:hover {
-      background: rgba(255, 255, 255, 0.06);
-      border-color: rgba(255, 255, 255, 0.28);
+      background: var(--btn-bg-hover);
     }
 
+    /* Hero */
     .hero {
-      padding: 56px 0 34px;
+      padding: 92px 0 68px;
     }
 
-    .hero-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) 236px;
-      gap: 48px;
-      align-items: center;
+    .hero-inner {
+      max-width: 760px;
     }
-
-    .hero-head {
-      max-width: 660px;
-    }
-
-    .specimen {
-      position: relative;
-      width: 236px;
-      height: 236px;
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      cursor: pointer;
-      opacity: 0;
-      transform: translateY(14px);
-      animation: fadeUp 900ms var(--ease) 280ms forwards;
-      transition: border-color 320ms var(--ease), box-shadow 420ms var(--ease);
-    }
-
-    .specimen:hover {
-      border-color: var(--line-strong);
-    }
-
-    .specimen.ionized {
-      border-color: rgba(180, 156, 255, 0.55);
-      box-shadow: inset 0 0 38px rgba(167, 139, 250, 0.14);
-    }
-
-    .specimen.ionized .specimen-ring {
-      stroke: rgba(196, 181, 253, 0.34);
-    }
-
-    .specimen.ionized .specimen-e {
-      fill: #c4b5fd;
-    }
-
-    .specimen.ionized .specimen-sym {
-      color: #e4dcff;
-    }
-
-    .specimen.ionized .specimen-br {
-      color: #c4b5fd;
-    }
-
-    .brand-mass {
-      cursor: pointer;
-      transition: color 180ms var(--ease);
-    }
-
-    .brand-mass:hover {
-      color: var(--ink-muted);
-    }
-
-    .browser-stage.ionized::before {
-      background: linear-gradient(90deg, transparent 0%, #c4b5fd 50%, transparent 100%);
-      opacity: 0.72;
-    }
-
-    .chem-whisper {
-      position: fixed;
-      right: 22px;
-      bottom: 20px;
-      z-index: 60;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      letter-spacing: 0.03em;
-      color: rgba(196, 181, 253, 0.88);
-      opacity: 0;
-      transform: translateY(6px);
-      pointer-events: none;
-      transition: opacity 280ms var(--ease), transform 280ms var(--ease);
-    }
-
-    .chem-whisper.show {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .specimen-meta {
-      position: absolute;
-      font-family: var(--font-mono);
-      font-size: 9.5px;
-      letter-spacing: 0.04em;
-      color: var(--ink-dim);
-      line-height: 1;
-      pointer-events: none;
-    }
-
-    .specimen-tl { top: 11px; left: 12px; }
-    .specimen-tr { top: 11px; right: 12px; }
-    .specimen-bl { bottom: 11px; left: 12px; }
-    .specimen-br { bottom: 11px; right: 12px; }
-
-    .specimen-sym {
-      position: relative;
-      z-index: 2;
-      font-family: var(--font-serif);
-      font-size: 46px;
-      line-height: 1;
-      letter-spacing: -0.03em;
-      color: var(--ink);
-      pointer-events: none;
-    }
-
-    .specimen-svg {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-    }
-
-    .specimen-ring {
-      fill: none;
-      stroke: rgba(255, 255, 255, 0.08);
-      stroke-width: 0.8;
-      transition: stroke 320ms var(--ease);
-    }
-
-    .specimen:hover .specimen-ring {
-      stroke: rgba(255, 255, 255, 0.14);
-    }
-
-    .specimen-e {
-      fill: rgba(237, 237, 240, 0.42);
-      transition: fill 320ms var(--ease);
-    }
-
-    .specimen:hover .specimen-e {
-      fill: rgba(237, 237, 240, 0.82);
-    }
-
-    .orbit-1 { transform-origin: 118px 118px; animation: spinCw 46s linear infinite; }
-    .orbit-2 { transform-origin: 118px 118px; animation: spinCcw 68s linear infinite; }
-    .orbit-3 { transform-origin: 118px 118px; animation: spinCw 96s linear infinite; }
-
-    @keyframes spinCw { to { transform: rotate(360deg); } }
-    @keyframes spinCcw { to { transform: rotate(-360deg); } }
 
     .hero-eyebrow {
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      letter-spacing: 0.04em;
-      color: var(--ink-dim);
-      margin-bottom: 14px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      letter-spacing: 0.01em;
+      margin-bottom: 18px;
       opacity: 0;
       transform: translateY(10px);
-      animation: fadeUp 700ms var(--ease) 60ms forwards;
+      animation: fadeUp 750ms var(--ease) 60ms forwards;
     }
 
     .hero h1 {
-      font-family: var(--font-serif);
-      font-weight: 400;
-      font-size: clamp(46px, 7.2vw, 80px);
-      line-height: 0.98;
-      letter-spacing: -0.02em;
+      font-size: clamp(44px, 7.2vw, 78px);
+      font-weight: 600;
+      line-height: 1.04;
+      letter-spacing: -0.04em;
       color: var(--ink);
-      opacity: 0;
-      transform: translateY(14px);
-      animation: fadeUp 820ms var(--ease) 140ms forwards;
     }
 
-    .hero h1 em {
-      font-style: italic;
-      color: rgba(237, 237, 240, 0.78);
+    .line-mask {
+      display: block;
+      overflow: hidden;
+      padding-bottom: 0.06em;
+      margin-bottom: -0.06em;
+    }
+
+    .line-inner {
+      display: block;
+      transform: translateY(112%);
+      opacity: 0;
+      animation: lineRise 950ms var(--ease) var(--delay, 120ms) forwards;
+    }
+
+    .hero h1 .dim-line {
+      color: var(--ink-muted);
     }
 
     .hero-copy {
-      margin-top: 16px;
-      max-width: 510px;
-      font-size: 15.5px;
-      line-height: 1.6;
-      color: var(--ink-muted);
-      letter-spacing: -0.005em;
+      margin-top: 24px;
+      max-width: 580px;
+      font-size: clamp(16.5px, 1.9vw, 19px);
+      line-height: 1.55;
+      letter-spacing: -0.012em;
+      color: var(--ink-secondary);
       opacity: 0;
-      transform: translateY(12px);
-      animation: fadeUp 820ms var(--ease) 240ms forwards;
+      transform: translateY(14px);
+      animation: fadeUp 850ms var(--ease) 340ms forwards;
     }
 
     .hero-actions {
-      margin-top: 24px;
+      margin-top: 32px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 20px;
       opacity: 0;
-      transform: translateY(12px);
-      animation: fadeUp 820ms var(--ease) 340ms forwards;
+      transform: translateY(14px);
+      animation: fadeUp 850ms var(--ease) 440ms forwards;
     }
 
-    .btn-download {
-      position: relative;
+    .btn-primary {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
-      height: 44px;
-      padding: 0 22px;
+      justify-content: center;
+      gap: 9px;
+      height: 46px;
+      padding: 0 24px;
       border-radius: 999px;
-      background: var(--accent);
-      color: var(--accent-fg);
-      font-size: 14px;
+      background: var(--btn-bg);
+      color: var(--btn-ink);
+      font-size: 14.5px;
       font-weight: 500;
       letter-spacing: -0.01em;
-      overflow: hidden;
-      transition: transform 200ms var(--ease), opacity 200ms var(--ease);
+      transition: background 180ms var(--ease), transform 180ms var(--ease);
     }
 
-    .btn-download:hover {
-      opacity: 0.92;
+    .btn-primary:hover {
+      background: var(--btn-bg-hover);
       transform: translateY(-1px);
     }
 
-    .btn-download:active {
-      transform: scale(0.98);
+    .btn-primary:active {
+      transform: scale(0.985);
     }
 
-    .btn-download svg {
+    .btn-primary svg {
       width: 15px;
       height: 15px;
       stroke: currentColor;
@@ -435,37 +258,38 @@
       stroke-width: 1.9;
       stroke-linecap: round;
       stroke-linejoin: round;
-      transition: transform 240ms var(--ease);
-    }
-
-    .btn-download:hover svg {
-      transform: translateY(1.5px);
     }
 
     .dl-meta {
       display: flex;
       flex-direction: column;
-      gap: 2px;
-      font-size: 12.5px;
-      color: var(--ink-dim);
-    }
-
-    .dl-meta-main {
-      font-family: var(--font-mono);
-      font-size: 11.5px;
+      gap: 3px;
+      font-size: 13px;
       color: var(--ink-muted);
     }
 
+    .dl-meta-main {
+      color: var(--ink-secondary);
+      font-size: 13px;
+    }
+
     .dl-meta-alt a {
-      color: var(--ink-dim);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--ink-secondary);
+      border-bottom: 1px solid var(--line-strong);
       padding-bottom: 1px;
       transition: color 180ms var(--ease), border-color 180ms var(--ease);
     }
 
     .dl-meta-alt a:hover {
       color: var(--ink);
-      border-color: rgba(255, 255, 255, 0.42);
+      border-color: var(--ink);
+    }
+
+    @keyframes lineRise {
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
     }
 
     @keyframes fadeUp {
@@ -475,898 +299,435 @@
       }
     }
 
-    .stage-section {
-      padding: 10px 0 56px;
+    /* Quiet Dark Browser Preview */
+    .preview-wrap {
+      margin-top: 64px;
       opacity: 0;
-      transform: translateY(18px);
-      animation: fadeUp 950ms var(--ease) 440ms forwards;
+      transform: translateY(22px);
+      animation: fadeUp 950ms var(--ease) 560ms forwards;
     }
 
-    .browser-stage {
-      --ar-bg: #060609;
-      --ar-elev: #0e0e12;
-      --ar-surface: rgba(255, 255, 255, 0.04);
-      --ar-hover: rgba(255, 255, 255, 0.08);
-      --ar-active: rgba(255, 255, 255, 0.11);
-      --ar-field: rgba(0, 0, 0, 0.30);
-      --ar-sidebar: rgba(0, 0, 0, 0.22);
-      --ar-line: rgba(255, 255, 255, 0.07);
-      --ar-line-strong: rgba(255, 255, 255, 0.14);
-      --ar-text: rgba(255, 255, 255, 0.92);
-      --ar-muted: rgba(255, 255, 255, 0.48);
-      --ar-dim: rgba(255, 255, 255, 0.28);
-      --ar-accent: #f4f4f5;
-      --ar-accent-rgb: 244, 244, 245;
-      --ar-accent-fg: #060609;
-      --ar-pane: #0b0b0f;
-      --ar-sidebar-w: 196px;
+    .browser-frame {
+      --br-bg: #111113;
+      --br-pane: #0a0a0b;
+      --br-sidebar: #161618;
+      --br-line: rgba(255, 255, 255, 0.08);
+      --br-text: #f5f5f7;
+      --br-muted: #a1a1a6;
+      --br-dim: #6e6e73;
+      --br-active: #222226;
+      --br-sidebar-w: 192px;
 
       position: relative;
       width: 100%;
-      height: 464px;
-      border-radius: 14px;
-      border: 1px solid var(--ar-line-strong);
-      background: var(--ar-bg);
-      color: var(--ar-text);
+      height: 430px;
+      border-radius: 16px;
+      border: 1px solid var(--line-strong);
+      background: var(--br-bg);
+      color: var(--br-text);
       overflow: hidden;
-      box-shadow: 0 36px 90px rgba(0, 0, 0, 0.62);
-      transition: background 320ms var(--ease), border-color 320ms var(--ease), color 320ms var(--ease);
       user-select: none;
     }
 
-    .browser-stage::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 1px;
-      background: linear-gradient(90deg, transparent 0%, var(--ar-accent) 50%, transparent 100%);
-      opacity: 0.32;
-      z-index: 30;
-      pointer-events: none;
-      transition: background 320ms var(--ease), opacity 320ms var(--ease);
-    }
-
-    .browser-stage[data-theme="midnight"] {
-      --ar-bg: #0b1426; --ar-elev: #111d36; --ar-pane: #0e1930;
-      --ar-accent: #7dd3fc; --ar-accent-rgb: 125, 211, 252; --ar-accent-fg: #071122;
-    }
-    .browser-stage[data-theme="forest"] {
-      --ar-bg: #091813; --ar-elev: #0e241c; --ar-pane: #0c1f18;
-      --ar-accent: #6ee7b7; --ar-accent-rgb: 110, 231, 183; --ar-accent-fg: #06140f;
-    }
-    .browser-stage[data-theme="ember"] {
-      --ar-bg: #1c100e; --ar-elev: #281714; --ar-pane: #221311;
-      --ar-accent: #f5a173; --ar-accent-rgb: 245, 161, 115; --ar-accent-fg: #180c0a;
-    }
-    .browser-stage[data-theme="amethyst"] {
-      --ar-bg: #150e24; --ar-elev: #1f1534; --ar-pane: #1a112c;
-      --ar-accent: #c4b5fd; --ar-accent-rgb: 196, 181, 253; --ar-accent-fg: #110b1f;
-    }
-    .browser-stage[data-theme="porcelain"] {
-      --ar-bg: #f4f6fa; --ar-elev: #ffffff; --ar-pane: #ffffff;
-      --ar-surface: rgba(15, 23, 42, 0.045);
-      --ar-hover: rgba(15, 23, 42, 0.08);
-      --ar-active: #ffffff;
-      --ar-field: rgba(255, 255, 255, 0.92);
-      --ar-sidebar: rgba(235, 238, 245, 0.78);
-      --ar-line: rgba(15, 23, 42, 0.08);
-      --ar-line-strong: rgba(15, 23, 42, 0.16);
-      --ar-text: #11131a;
-      --ar-muted: rgba(17, 19, 26, 0.56);
-      --ar-dim: rgba(17, 19, 26, 0.36);
-      --ar-accent: #181c26; --ar-accent-rgb: 24, 28, 38; --ar-accent-fg: #ffffff;
-    }
-
-    .ar-sidebar {
+    .br-sidebar {
       position: absolute;
       top: 0;
       left: 0;
       bottom: 0;
-      width: var(--ar-sidebar-w);
-      background: var(--ar-sidebar);
-      border-right: 1px solid var(--ar-line);
-      padding: 10px 8px;
+      width: var(--br-sidebar-w);
+      background: var(--br-sidebar);
+      border-right: 1px solid var(--br-line);
+      padding: 14px 10px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      z-index: 6;
-      transition: transform 340ms var(--ease), width 300ms var(--ease), opacity 240ms var(--ease), background 320ms var(--ease);
+      gap: 10px;
+      transition: transform 340ms var(--ease), opacity 240ms var(--ease);
     }
 
-    .browser-stage.mode-horizontal .ar-sidebar,
-    .browser-stage.mode-compact .ar-sidebar {
+    .browser-frame.mode-horizontal .br-sidebar,
+    .browser-frame.mode-compact .br-sidebar {
       transform: translateX(-100%);
       opacity: 0;
       pointer-events: none;
     }
 
-    .ar-side-brand {
+    .br-side-head {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      padding: 2px 4px 6px;
-    }
-
-    .ar-side-brand-l {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      font-size: 12px;
-      font-weight: 500;
-    }
-
-    .ar-mini-mark {
-      width: 21px;
-      height: 21px;
-      border-radius: 6px;
-      border: 1px solid var(--ar-line-strong);
-      background: var(--ar-surface);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 10px;
+      gap: 8px;
+      padding: 2px 6px 6px;
+      font-size: 13px;
       font-weight: 600;
-      letter-spacing: -0.04em;
+      letter-spacing: -0.015em;
     }
 
-    .ar-newtab-btn {
-      height: 28px;
-      padding: 0 9px;
-      border-radius: 8px;
-      border: 1px solid var(--ar-line);
-      background: var(--ar-surface);
-      color: var(--ar-muted);
-      font-size: 11.5px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      transition: background 160ms var(--ease), color 160ms var(--ease);
-    }
-
-    .ar-newtab-btn:hover {
-      background: var(--ar-hover);
-      color: var(--ar-text);
-    }
-
-    .ar-tab-list {
+    .br-tabs {
       display: flex;
       flex-direction: column;
       gap: 3px;
       flex: 1;
-      overflow: hidden;
     }
 
-    .ar-tab {
+    .br-tab {
       display: flex;
       align-items: center;
-      gap: 8px;
-      height: 30px;
-      padding: 0 9px;
+      height: 31px;
+      padding: 0 10px;
       border-radius: 8px;
-      font-size: 12px;
-      color: var(--ar-muted);
+      font-size: 12.5px;
+      color: var(--br-muted);
       cursor: pointer;
-      transition: background 180ms var(--ease), color 180ms var(--ease);
+      text-align: left;
+      transition: background 160ms var(--ease), color 160ms var(--ease);
     }
 
-    .ar-tab:hover {
-      background: var(--ar-hover);
-      color: var(--ar-text);
+    .br-tab:hover {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--br-text);
     }
 
-    .ar-tab.active {
-      background: var(--ar-active);
-      color: var(--ar-text);
+    .br-tab.active {
+      background: var(--br-active);
+      color: var(--br-text);
+      font-weight: 500;
     }
 
-    .ar-tab-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--ar-dim);
-      flex-shrink: 0;
-      transition: background 220ms var(--ease);
-    }
-
-    .ar-tab.active .ar-tab-dot {
-      background: var(--ar-accent);
-    }
-
-    .ar-tab-title {
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .ar-side-footer {
-      border-top: 1px solid var(--ar-line);
-      padding-top: 8px;
+    .br-side-foot {
+      border-top: 1px solid var(--br-line);
+      padding: 10px 6px 2px;
+      font-size: 11.5px;
+      color: var(--br-dim);
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      font-size: 11px;
-      color: var(--ar-dim);
-      padding-left: 4px;
-      padding-right: 4px;
     }
 
-    .ar-topbar {
+    .br-topbar {
       position: absolute;
       top: 0;
-      left: var(--ar-sidebar-w);
+      left: var(--br-sidebar-w);
       right: 0;
-      height: 44px;
+      height: 46px;
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 0 12px;
-      z-index: 5;
+      flex-direction: column;
+      justify-content: center;
+      padding: 0 14px;
       transition: left 340ms var(--ease), height 280ms var(--ease);
     }
 
-    .browser-stage.mode-horizontal .ar-topbar {
+    .browser-frame.mode-horizontal .br-topbar {
       left: 0;
-      height: 70px;
-      flex-direction: column;
-      align-items: stretch;
-      justify-content: center;
-      gap: 4px;
-      padding: 6px 12px;
+      height: 74px;
+      gap: 6px;
+      padding: 8px 14px;
     }
 
-    .browser-stage.mode-compact .ar-topbar {
+    .browser-frame.mode-compact .br-topbar {
       left: 0;
       height: 38px;
-      padding: 0 10px;
     }
 
-    .ar-top-row {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      width: 100%;
-    }
-
-    .ar-horiz-strip {
+    .br-htabs {
       display: none;
       align-items: center;
       gap: 4px;
-      overflow: hidden;
     }
 
-    .browser-stage.mode-horizontal .ar-horiz-strip {
+    .browser-frame.mode-horizontal .br-htabs {
       display: flex;
     }
 
-    .ar-htab {
-      height: 24px;
-      padding: 0 10px;
+    .br-htab {
+      height: 25px;
+      padding: 0 12px;
       border-radius: 7px;
-      font-size: 11px;
-      color: var(--ar-muted);
+      font-size: 12px;
+      color: var(--br-muted);
       display: inline-flex;
       align-items: center;
-      gap: 6px;
       cursor: pointer;
       transition: background 160ms var(--ease), color 160ms var(--ease);
     }
 
-    .ar-htab.active {
-      background: var(--ar-active);
-      color: var(--ar-text);
+    .br-htab.active {
+      background: var(--br-active);
+      color: var(--br-text);
+      font-weight: 500;
     }
 
-    .ar-icon-btn {
-      width: 26px;
-      height: 26px;
-      border-radius: 7px;
-      display: inline-flex;
+    .br-top-row {
+      display: flex;
       align-items: center;
-      justify-content: center;
-      color: var(--ar-muted);
-      flex-shrink: 0;
-      transition: background 150ms var(--ease), color 150ms var(--ease);
+      width: 100%;
     }
 
-    .ar-icon-btn:hover {
-      background: var(--ar-hover);
-      color: var(--ar-text);
-    }
-
-    .ar-icon-btn.active {
-      background: var(--ar-active);
-      color: var(--ar-accent);
-    }
-
-    .ar-icon-btn svg {
-      width: 13px;
-      height: 13px;
-      stroke: currentColor;
-      fill: none;
-      stroke-width: 1.7;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-
-    .ar-url-pill {
-      position: relative;
+    .br-url {
       flex: 1;
       max-width: 440px;
       height: 28px;
       margin: 0 auto;
-      padding: 0 8px;
-      border-radius: 9px;
-      background: var(--ar-surface);
-      border: 1px solid var(--ar-line);
+      padding: 0 12px;
+      border-radius: 8px;
+      background: var(--br-pane);
+      border: 1px solid var(--br-line);
       display: flex;
       align-items: center;
-      gap: 8px;
-      overflow: hidden;
-      transition: background 200ms var(--ease), border-color 200ms var(--ease);
-    }
-
-    .ar-shield {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      height: 18px;
-      padding: 0 6px;
-      border-radius: 999px;
-      background: rgba(var(--ar-accent-rgb), 0.12);
-      color: var(--ar-accent);
-      font-family: var(--font-mono);
-      font-size: 9.5px;
-      flex-shrink: 0;
-    }
-
-    .ar-shield svg {
-      width: 9.5px;
-      height: 9.5px;
-      stroke: currentColor;
-      fill: none;
-      stroke-width: 1.9;
-    }
-
-    .ar-url-text {
+      justify-content: space-between;
       font-size: 12px;
-      color: var(--ar-text);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      flex: 1;
+      color: var(--br-text);
     }
 
-    .ar-url-text span {
-      color: var(--ar-dim);
+    .br-url-path {
+      color: var(--br-dim);
     }
 
-    .ar-load-line {
-      position: absolute;
-      left: 0;
-      bottom: 0;
-      height: 1.5px;
-      width: 34%;
-      background: var(--ar-accent);
-      opacity: 0;
-      transform: translateX(-120%);
-    }
-
-    .ar-url-pill.loading .ar-load-line {
-      opacity: 0.85;
-      animation: arShimmer 900ms var(--ease) infinite;
-    }
-
-    @keyframes arShimmer {
-      0% { transform: translateX(-120%); }
-      100% { transform: translateX(340%); }
-    }
-
-    .ar-win-controls {
-      display: flex;
-      align-items: center;
-      gap: 2px;
-      margin-left: 6px;
-      flex-shrink: 0;
-    }
-
-    .ar-dl-pill {
-      height: 24px;
-      max-width: 0;
-      padding: 0;
-      border-radius: 7px;
-      border: 0 solid var(--ar-line-strong);
-      background: var(--ar-active);
-      color: var(--ar-text);
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
+    .br-shield {
       font-family: var(--font-mono);
-      font-size: 10px;
-      overflow: hidden;
-      opacity: 0;
-      transition: max-width 320ms var(--ease), padding 280ms var(--ease), opacity 220ms var(--ease), border-width 200ms var(--ease);
+      font-size: 11px;
+      color: var(--br-dim);
     }
 
-    .ar-dl-pill.visible {
-      max-width: 84px;
-      padding: 0 8px;
-      border-width: 1px;
-      opacity: 1;
-    }
-
-    .ar-dl-pill svg {
-      width: 11px;
-      height: 11px;
-      stroke: var(--ar-accent);
-      fill: none;
-      stroke-width: 2;
-      flex-shrink: 0;
-    }
-
-    .ar-win-dot {
-      width: 24px;
-      height: 24px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--ar-dim);
-    }
-
-    .ar-win-dot svg {
-      width: 9px;
-      height: 9px;
-      stroke: currentColor;
-      fill: none;
-      stroke-width: 1.4;
-    }
-
-    .ar-viewport {
+    .br-viewport {
       position: absolute;
-      top: 44px;
-      left: calc(var(--ar-sidebar-w) + 6px);
-      right: 6px;
-      bottom: 6px;
+      top: 46px;
+      left: calc(var(--br-sidebar-w) + 8px);
+      right: 8px;
+      bottom: 8px;
       display: flex;
-      gap: 0;
+      gap: 8px;
       transition: left 340ms var(--ease), top 280ms var(--ease);
     }
 
-    .browser-stage.mode-horizontal .ar-viewport {
-      top: 70px;
-      left: 6px;
+    .browser-frame.mode-horizontal .br-viewport {
+      top: 74px;
+      left: 8px;
     }
 
-    .browser-stage.mode-compact .ar-viewport {
+    .browser-frame.mode-compact .br-viewport {
       top: 38px;
-      left: 6px;
+      left: 8px;
     }
 
-    .ar-pane {
+    .br-pane {
       flex: 1 1 0;
       min-width: 0;
-      height: 100%;
-      border-radius: 9px;
-      border: 1px solid var(--ar-line);
-      background: var(--ar-pane);
+      background: var(--br-pane);
+      border: 1px solid var(--br-line);
+      border-radius: 10px;
+      padding: 30px 34px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
       overflow: hidden;
-      padding: 28px 32px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: background 320ms var(--ease), border-color 320ms var(--ease), padding 300ms var(--ease);
     }
 
-    .browser-stage.split-open .ar-pane {
-      padding: 24px 24px;
-    }
-
-    .ar-split-divider {
-      width: 0;
-      opacity: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: col-resize;
-      transition: width 320ms var(--ease), opacity 220ms var(--ease);
-      flex-shrink: 0;
-      pointer-events: none;
-    }
-
-    .ar-split-handle {
-      width: 3px;
-      height: 36px;
-      border-radius: 99px;
-      background: var(--ar-line-strong);
-      transition: background 180ms var(--ease), height 180ms var(--ease);
-    }
-
-    .ar-split-divider:hover .ar-split-handle {
-      background: var(--ar-accent);
-      height: 48px;
-    }
-
-    .ar-pane-right {
+    .br-pane-right {
       flex: 0 0 0%;
-      min-width: 0;
+      width: 0;
+      padding: 0;
+      border: 0;
       opacity: 0;
-      padding: 0 !important;
-      border-width: 0;
       pointer-events: none;
-      transition: flex-basis 360ms var(--ease), opacity 240ms var(--ease), background 320ms var(--ease);
+      overflow: hidden;
+      transition: flex-basis 340ms var(--ease), opacity 220ms var(--ease);
     }
 
-    .ar-pane-right-inner {
-      width: 100%;
-      min-width: 220px;
-      height: 100%;
-      padding: 24px 24px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 14px;
-    }
-
-    .browser-stage.split-open .ar-split-divider {
-      width: 12px;
+    .browser-frame.split-open .br-pane-right {
+      flex: 0 0 44%;
+      padding: 30px 26px;
+      border: 1px solid var(--br-line);
       opacity: 1;
       pointer-events: auto;
     }
 
-    .browser-stage.split-open .ar-pane-right {
-      flex: 0 0 46%;
-      opacity: 1;
-      border-width: 1px;
-      pointer-events: auto;
+    .br-doc-kicker {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--br-dim);
+      margin-bottom: 10px;
     }
 
-    .doc-kicker {
-      font-family: var(--font-mono);
-      font-size: 10px;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      color: var(--ar-dim);
+    .br-doc-title {
+      font-size: clamp(20px, 2.3vw, 27px);
+      font-weight: 600;
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+      color: var(--br-text);
+      max-width: 460px;
       margin-bottom: 12px;
     }
 
-    .doc-title {
-      font-family: var(--font-serif);
-      font-size: clamp(22px, 2.6vw, 32px);
-      line-height: 1.08;
-      font-weight: 400;
-      color: var(--ar-text);
-      max-width: 440px;
-      margin-bottom: 14px;
+    .br-doc-body {
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: var(--br-muted);
+      max-width: 450px;
     }
 
-    .browser-stage.split-open .doc-title {
-      font-size: clamp(19px, 2.1vw, 25px);
-    }
-
-    .doc-p {
-      font-size: 12.5px;
-      line-height: 1.65;
-      color: var(--ar-muted);
-      max-width: 460px;
-    }
-
-    .doc-lines {
-      margin-top: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-      max-width: 440px;
-    }
-
-    .doc-line {
-      height: 1px;
-      background: var(--ar-line);
-      width: 100%;
-    }
-
-    .doc-meta-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      color: var(--ar-dim);
+    .br-doc-foot {
       padding-top: 12px;
-      border-top: 1px solid var(--ar-line);
-      white-space: nowrap;
-      overflow: hidden;
+      border-top: 1px solid var(--br-line);
+      display: flex;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: var(--br-dim);
+      font-family: var(--font-mono);
     }
 
-    .doc-list {
-      margin-top: 10px;
+    .br-spec-list {
+      margin-top: 14px;
       display: flex;
       flex-direction: column;
-      gap: 7px;
-      font-size: 12px;
-      color: var(--ar-muted);
     }
 
-    .doc-list div {
+    .br-spec-row {
       display: flex;
       justify-content: space-between;
-      gap: 12px;
-      padding-bottom: 6px;
-      border-bottom: 1px solid var(--ar-line);
-    }
-
-    .doc-list span:last-child {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--ar-text);
-    }
-
-    .ar-palette-backdrop {
-      position: absolute;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.36);
-      display: flex;
-      align-items: flex-start;
-      justify-content: center;
-      padding-top: 84px;
-      z-index: 20;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 220ms var(--ease);
-    }
-
-    .browser-stage.palette-open .ar-palette-backdrop {
-      opacity: 1;
-      pointer-events: auto;
-    }
-
-    .ar-palette {
-      width: min(420px, calc(100% - 32px));
-      border-radius: 12px;
-      border: 1px solid var(--ar-line-strong);
-      background: var(--ar-elev);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
-      overflow: hidden;
-      transform: translateY(-10px) scale(0.97);
-      transition: transform 280ms var(--ease);
-    }
-
-    .browser-stage.palette-open .ar-palette {
-      transform: translateY(0) scale(1);
-    }
-
-    .ar-palette-head {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 12px 14px;
-      border-bottom: 1px solid var(--ar-line);
-      font-size: 13px;
-      color: var(--ar-text);
-    }
-
-    .ar-palette-caret {
-      display: inline-block;
-      width: 1.5px;
-      height: 14px;
-      background: var(--ar-accent);
-      margin-left: 1px;
-      vertical-align: -2px;
-      animation: caretBlink 1s steps(2) infinite;
-    }
-
-    @keyframes caretBlink {
-      50% { opacity: 0; }
-    }
-
-    .ar-palette-list {
-      padding: 6px;
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
-    .ar-palette-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 8px 10px;
-      border-radius: 7px;
-      font-size: 12px;
-      color: var(--ar-muted);
-      cursor: pointer;
-      transition: background 140ms var(--ease), color 140ms var(--ease);
-    }
-
-    .ar-palette-item.selected,
-    .ar-palette-item:hover {
-      background: var(--ar-active);
-      color: var(--ar-text);
-    }
-
-    .ar-kbd {
-      font-family: var(--font-mono);
-      font-size: 10px;
-      color: var(--ar-dim);
-    }
-
-    .stage-controls {
-      margin-top: 18px;
-      padding-top: 16px;
-      border-top: 1px solid var(--line);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--br-line);
       font-size: 12.5px;
+      color: var(--br-muted);
     }
 
-    .control-group {
+    .br-spec-row strong {
+      color: var(--br-text);
+      font-weight: 500;
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
+
+    .preview-controls {
+      margin-top: 16px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 18px;
+      gap: 20px;
+      font-size: 13px;
     }
 
-    .ctrl-btn {
+    .seg-btn {
       position: relative;
-      color: var(--ink-dim);
-      padding: 2px 0;
+      color: var(--ink-muted);
+      padding: 4px 0;
       transition: color 180ms var(--ease);
     }
 
-    .ctrl-btn:hover {
-      color: var(--ink-muted);
+    .seg-btn:hover {
+      color: var(--ink-secondary);
     }
 
-    .ctrl-btn.active {
+    .seg-btn.active {
       color: var(--ink);
     }
 
-    .ctrl-btn.active::after {
+    .seg-btn.active::after {
       content: "";
       position: absolute;
       left: 0;
       right: 0;
-      bottom: -4px;
+      bottom: -2px;
       height: 1px;
       background: var(--ink);
     }
 
-    .theme-swatches {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .theme-label {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--ink-dim);
-      margin-right: 2px;
-    }
-
-    .swatch {
-      width: 14px;
-      height: 14px;
-      border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      transition: transform 200ms var(--ease), border-color 200ms var(--ease);
-    }
-
-    .swatch:hover {
-      transform: scale(1.18);
-    }
-
-    .swatch.active {
-      transform: scale(1.18);
-      border-color: #ffffff;
-      box-shadow: 0 0 0 2px var(--bg), 0 0 0 3px rgba(255, 255, 255, 0.55);
-    }
-
-    section.editorial {
-      position: relative;
-      padding: 54px 0;
+    /* Apple-style Scroll-Illuminated Text */
+    .statement-section {
+      background: var(--bg-alt);
       border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding: 120px 0;
     }
 
-    section.editorial > .wrap {
-      position: relative;
+    .statement-text {
+      max-width: 820px;
+      font-size: clamp(28px, 4.4vw, 48px);
+      font-weight: 600;
+      line-height: 1.18;
+      letter-spacing: -0.032em;
     }
 
-    section.editorial > .wrap::before {
-      content: "+";
-      position: absolute;
-      top: -63px;
-      left: 24px;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      line-height: 1;
-      color: var(--ink-dim);
-      pointer-events: none;
+    .scroll-word {
+      display: inline;
+      color: rgba(245, 245, 247, 0.2);
+      transition: color 180ms ease-out;
+    }
+
+    .scroll-word.lit {
+      color: var(--ink);
+    }
+
+    /* Editorial Sections */
+    .section {
+      padding: 96px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section.alt {
+      background: var(--bg-alt);
     }
 
     .section-grid {
       display: grid;
-      grid-template-columns: 260px 1fr;
-      gap: 40px;
+      grid-template-columns: 270px 1fr;
+      gap: 48px;
       align-items: start;
     }
 
     .section-aside h2 {
-      font-family: var(--font-serif);
-      font-weight: 400;
-      font-size: clamp(32px, 4vw, 44px);
-      line-height: 1.05;
-      letter-spacing: -0.02em;
+      font-size: clamp(28px, 3.8vw, 40px);
+      font-weight: 600;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      color: var(--ink);
     }
 
     .section-aside p {
       margin-top: 14px;
-      font-size: 14px;
-      color: var(--ink-muted);
-      line-height: 1.65;
+      font-size: 14.5px;
+      line-height: 1.6;
+      color: var(--ink-secondary);
     }
 
-    .story-block {
+    .story {
       display: flex;
       flex-direction: column;
-      gap: 12px;
-      padding-bottom: 24px;
-      margin-bottom: 6px;
+      gap: 14px;
+      padding-bottom: 32px;
+      margin-bottom: 8px;
       border-bottom: 1px solid var(--line);
     }
 
-    .story-block p {
-      font-size: 15px;
+    .story p {
+      font-size: 15.5px;
       line-height: 1.65;
-      color: var(--ink-muted);
-      max-width: 660px;
+      color: var(--ink-secondary);
+      max-width: 640px;
     }
 
-    .story-block p:first-child {
+    .story p:first-child {
       color: var(--ink);
     }
 
-    .ledger {
+    /* Clean Hairline List (No Bento Clutter) */
+    .spec-list {
       display: flex;
       flex-direction: column;
     }
 
-    .ledger-row {
+    .spec-row {
       display: grid;
-      grid-template-columns: 40px 220px 1fr;
-      gap: 18px;
-      padding: 17px 0;
+      grid-template-columns: 210px 1fr;
+      gap: 24px;
+      padding: 22px 0;
       border-top: 1px solid var(--line);
       align-items: baseline;
-      transition: border-color 240ms var(--ease);
     }
 
-    .ledger-row:first-child {
+    .spec-row:first-child {
       border-top: none;
-      padding-top: 6px;
+      padding-top: 12px;
     }
 
-    .ledger-row:hover {
-      border-color: var(--line-strong);
-    }
-
-    .ledger-num {
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      color: var(--ink-dim);
-    }
-
-    .ledger-num.is-no {
-      font-size: 14px;
-      color: var(--ink-dim);
-    }
-
-    .ledger-title {
+    .spec-title {
       font-size: 15px;
       font-weight: 500;
       line-height: 1.4;
@@ -1374,115 +735,127 @@
       color: var(--ink);
     }
 
-    .ledger-desc {
-      font-size: 14px;
-      line-height: 1.6;
-      color: var(--ink-muted);
+    .spec-desc {
+      font-size: 14.5px;
+      line-height: 1.62;
+      color: var(--ink-secondary);
     }
 
-    .ledger-desc code {
+    .spec-desc code {
       font-family: var(--font-mono);
-      font-size: 12px;
+      font-size: 12.5px;
       color: var(--ink);
+      background: rgba(255, 255, 255, 0.08);
+      padding: 1px 6px;
+      border-radius: 4px;
     }
 
-    .footprint-bars {
+    /* Size Comparison */
+    .bars {
       display: flex;
       flex-direction: column;
-      gap: 20px;
-      padding-top: 6px;
+      gap: 24px;
+      padding-top: 4px;
     }
 
-    .bar-row {
+    .bar-item {
       display: flex;
       flex-direction: column;
       gap: 10px;
     }
 
-    .bar-head {
+    .bar-top {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      font-size: 14px;
+      font-size: 14.5px;
     }
 
-    .bar-name {
-      color: var(--ink-muted);
+    .bar-label {
+      color: var(--ink-secondary);
     }
 
-    .bar-row.is-argon .bar-name {
+    .bar-item.is-argon .bar-label {
       color: var(--ink);
       font-weight: 500;
     }
 
     .bar-val {
       font-family: var(--font-mono);
-      font-size: 12.5px;
-      color: var(--ink-dim);
+      font-size: 13px;
+      color: var(--ink-muted);
     }
 
-    .bar-row.is-argon .bar-val {
+    .bar-item.is-argon .bar-val {
       color: var(--ink);
     }
 
     .bar-track {
       width: 100%;
-      height: 2px;
-      background: var(--line);
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
       overflow: hidden;
     }
 
     .bar-fill {
       height: 100%;
       width: 0;
-      background: rgba(255, 255, 255, 0.24);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.28);
       transition: width 1100ms var(--ease);
     }
 
-    .bar-row.is-argon .bar-fill {
+    .bar-item.is-argon .bar-fill {
       background: var(--ink);
+      min-width: 6px;
     }
 
     .footprint-note {
       margin-top: 26px;
       padding-top: 16px;
       border-top: 1px solid var(--line);
-      font-family: var(--font-mono);
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--ink-dim);
-      line-height: 1.6;
-    }
-
-    .closing {
-      padding: 60px 0 68px;
-      border-top: 1px solid var(--line);
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 18px;
-    }
-
-    .closing h2 {
-      font-family: var(--font-serif);
-      font-weight: 400;
-      font-size: clamp(42px, 6vw, 68px);
-      line-height: 1;
-      letter-spacing: -0.02em;
-    }
-
-    .closing p {
-      max-width: 460px;
-      font-size: 15px;
+      font-size: 13.5px;
       color: var(--ink-muted);
     }
 
+    /* Closing CTA */
+    .closing {
+      padding: 104px 0 112px;
+      background: var(--bg-alt);
+    }
+
+    .closing h2 {
+      font-size: clamp(40px, 6vw, 66px);
+      font-weight: 600;
+      line-height: 1.04;
+      letter-spacing: -0.04em;
+      color: var(--ink);
+    }
+
+    .closing-copy {
+      margin-top: 16px;
+      max-width: 500px;
+      font-size: 16.5px;
+      line-height: 1.58;
+      color: var(--ink-secondary);
+    }
+
+    .closing-alpha {
+      margin-top: 12px;
+      max-width: 540px;
+      font-size: 13.5px;
+      line-height: 1.62;
+      color: var(--ink-muted);
+    }
+
+    /* Footer */
     footer.site-foot {
+      background: var(--bg);
       border-top: 1px solid var(--line);
-      padding: 28px 0 40px;
-      font-size: 12.5px;
-      color: var(--ink-dim);
+      padding: 28px 0 38px;
+      font-size: 13px;
+      color: var(--ink-muted);
     }
 
     .foot-inner {
@@ -1490,24 +863,20 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 14px;
     }
 
-    .foot-links {
-      display: flex;
-      gap: 20px;
-      font-family: var(--font-mono);
-      font-size: 11.5px;
+    .foot-inner strong {
+      color: var(--ink-secondary);
+      font-weight: 500;
     }
 
-    .foot-links a:hover {
-      color: var(--ink);
-    }
-
+    /* Scroll Reveal */
     .reveal {
       opacity: 0;
-      transform: translateY(14px);
-      transition: opacity 720ms var(--ease), transform 720ms var(--ease);
+      transform: translateY(20px);
+      transition: opacity 780ms var(--ease), transform 780ms var(--ease);
+      transition-delay: var(--stagger, 0ms);
     }
 
     .reveal.in {
@@ -1515,53 +884,63 @@
       transform: translateY(0);
     }
 
-    @media (max-width: 860px) {
-      .hero-grid {
-        grid-template-columns: 1fr;
-      }
-      .specimen {
-        display: none;
-      }
-      .brand-mass {
-        display: none;
-      }
+    @media (max-width: 840px) {
       .section-grid {
         grid-template-columns: 1fr;
         gap: 32px;
       }
-      .ledger-row {
-        grid-template-columns: 36px 1fr;
-        gap: 8px 14px;
+
+      .spec-row {
+        grid-template-columns: 1fr;
+        gap: 6px;
       }
-      .ledger-desc {
-        grid-column: 2;
+
+      .browser-frame {
+        height: 400px;
+        --br-sidebar-w: 148px;
       }
-      .browser-stage {
-        height: 460px;
-        --ar-sidebar-w: 152px;
+
+      .br-pane {
+        padding: 22px 22px;
       }
-      .ar-pane {
-        padding: 24px 22px;
+
+      .statement-section {
+        padding: 88px 0;
+      }
+
+      .section {
+        padding: 72px 0;
       }
     }
 
     @media (max-width: 600px) {
-      .wrap { padding: 0 20px; }
-      .hero { padding: 64px 0 40px; }
-      .nav-links a:not(.nav-dl) { display: none; }
-      .browser-stage { height: 420px; }
-      .browser-stage:not(.mode-horizontal):not(.mode-compact) .ar-sidebar {
-        width: 130px;
+      .hero {
+        padding: 64px 0 48px;
       }
-      .browser-stage:not(.mode-horizontal):not(.mode-compact) .ar-topbar {
+
+      .nav-links a:not(.nav-dl) {
+        display: none;
+      }
+
+      .browser-frame {
+        height: 360px;
+      }
+
+      .browser-frame:not(.mode-horizontal):not(.mode-compact) .br-sidebar {
+        width: 122px;
+      }
+
+      .browser-frame:not(.mode-horizontal):not(.mode-compact) .br-topbar {
+        left: 122px;
+      }
+
+      .browser-frame:not(.mode-horizontal):not(.mode-compact) .br-viewport {
         left: 130px;
       }
-      .browser-stage:not(.mode-horizontal):not(.mode-compact) .ar-viewport {
-        left: 136px;
+
+      .browser-frame.split-open .br-pane-right {
+        display: none;
       }
-      .ar-win-controls { display: none; }
-      .browser-stage.split-open .ar-pane-right,
-      .browser-stage.split-open .ar-split-divider { display: none; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1569,7 +948,18 @@
         animation-duration: 0.01ms !important;
         transition-duration: 0.01ms !important;
       }
-      .reveal { opacity: 1; transform: none; }
+      .line-inner,
+      .hero-eyebrow,
+      .hero-copy,
+      .hero-actions,
+      .preview-wrap,
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      .scroll-word {
+        color: var(--ink) !important;
+      }
     }
   </style>
 </head>
@@ -1578,12 +968,8 @@
   <header class="site-nav">
     <div class="wrap nav-inner">
       <a href="#" class="brand" aria-label="Argon home">
-        <span class="ar-mark" aria-hidden="true">
-          <span class="num">18</span>
-          <span class="sym">Ar</span>
-        </span>
-        <span class="brand-label">Argon</span>
-        <span class="brand-mass" id="nav-mass" title="Click for Argon constants">39.948 u</span>
+        <span class="brand-mark" aria-hidden="true">Ar</span>
+        <span>Argon</span>
       </a>
       <nav class="nav-links" aria-label="Primary">
         <a href="#why">Why</a>
@@ -1596,242 +982,128 @@
 
   <main>
     <section class="hero">
-      <div class="wrap hero-grid">
-        <div class="hero-head">
-          <p class="hero-eyebrow">ELEMENT 18 &middot; ARGON</p>
-          <h1>A browser that wants <em>nothing from you.</em></h1>
+      <div class="wrap">
+        <div class="hero-inner">
+          <p class="hero-eyebrow">Element 18 &middot; Argon</p>
+          <h1>
+            <span class="line-mask"><span class="line-inner" style="--delay: 110ms;">A browser that wants</span></span>
+            <span class="line-mask"><span class="line-inner dim-line" style="--delay: 220ms;">nothing from you.</span></span>
+          </h1>
           <p class="hero-copy">
             A browser that never connects to a single database unless asked, and never needs crypto wallets, paid features, or account sync to be an effective software.
           </p>
+
           <div class="hero-actions">
-            <a href="./ArgonSetup.exe" download="ArgonSetup.exe" class="btn-download js-dl-primary">
+            <a href="./ArgonSetup.exe" download="ArgonSetup.exe" class="btn-primary js-dl-primary">
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M12 4v12" />
                 <polyline points="7 12 12 17 17 12" />
                 <path d="M5 20h14" />
               </svg>
-              <span class="js-dl-label">Open Alpha for Windows</span>
+              <span>Open Alpha for Windows</span>
             </a>
             <div class="dl-meta">
-              <span class="dl-meta-main js-dl-meta">ArgonSetup.exe &middot; 7.85 MB &middot; No admin required</span>
+              <span class="dl-meta-main js-dl-meta">ArgonSetup.exe &middot; 3.01 MB &middot; No admin required</span>
               <span class="dl-meta-alt">Want no userdata junk? <a href="./Argon_Portable.zip" download="Argon_Portable.zip" class="js-dl-portable">Grab Argon_Portable.zip</a></span>
             </div>
           </div>
         </div>
 
-        <div class="specimen" id="ar-specimen" title="Argon — [Ne] 3s² 3p⁶ (click to ionize)">
-          <span class="specimen-meta specimen-tl">18</span>
-          <span class="specimen-meta specimen-tr">39.948</span>
-          <span class="specimen-meta specimen-bl">[Ne] 3s&sup2; 3p&sup6;</span>
-          <span class="specimen-meta specimen-br" id="specimen-state">INERT</span>
-          <span class="specimen-sym">Ar</span>
-          <svg class="specimen-svg" viewBox="0 0 236 236">
-            <circle class="specimen-ring" cx="118" cy="118" r="42" />
-            <circle class="specimen-ring" cx="118" cy="118" r="66" />
-            <circle class="specimen-ring" cx="118" cy="118" r="90" />
-            <g class="orbit-1">
-              <circle class="specimen-e" cx="118" cy="76" r="1.8" />
-              <circle class="specimen-e" cx="118" cy="160" r="1.8" />
-            </g>
-            <g class="orbit-2">
-              <circle class="specimen-e" cx="118" cy="52" r="1.7" />
-              <circle class="specimen-e" cx="164.7" cy="71.3" r="1.7" />
-              <circle class="specimen-e" cx="184" cy="118" r="1.7" />
-              <circle class="specimen-e" cx="164.7" cy="164.7" r="1.7" />
-              <circle class="specimen-e" cx="118" cy="184" r="1.7" />
-              <circle class="specimen-e" cx="71.3" cy="164.7" r="1.7" />
-              <circle class="specimen-e" cx="52" cy="118" r="1.7" />
-              <circle class="specimen-e" cx="71.3" cy="71.3" r="1.7" />
-            </g>
-            <g class="orbit-3">
-              <circle class="specimen-e" cx="118" cy="28" r="1.6" />
-              <circle class="specimen-e" cx="181.6" cy="54.4" r="1.6" />
-              <circle class="specimen-e" cx="208" cy="118" r="1.6" />
-              <circle class="specimen-e" cx="181.6" cy="181.6" r="1.6" />
-              <circle class="specimen-e" cx="118" cy="208" r="1.6" />
-              <circle class="specimen-e" cx="54.4" cy="181.6" r="1.6" />
-              <circle class="specimen-e" cx="28" cy="118" r="1.6" />
-              <circle class="specimen-e" cx="54.4" cy="54.4" r="1.6" />
-            </g>
-          </svg>
-        </div>
-      </div>
-    </section>
-
-    <section class="stage-section" aria-label="Interactive preview of Argon">
-      <div class="wrap">
-        <div class="browser-stage" id="stage" data-theme="obsidian">
-
-          <aside class="ar-sidebar" aria-label="Browser sidebar preview">
-            <div class="ar-side-brand">
-              <div class="ar-side-brand-l">
-                <span class="ar-mini-mark">Ar</span>
+        <div class="preview-wrap">
+          <div class="browser-frame" id="stage">
+            <aside class="br-sidebar" aria-label="Sidebar tabs">
+              <div class="br-side-head">
+                <span class="brand-mark" style="width:20px;height:20px;font-size:10px;border-radius:5px;">Ar</span>
                 <span>Argon</span>
               </div>
-            </div>
-            <button class="ar-newtab-btn" type="button" id="stage-newtab">
-              <span>+</span>
-              <span>New Tab</span>
-            </button>
-            <div class="ar-tab-list" id="stage-vtabs">
-              <div class="ar-tab active" data-tab="0"><span class="ar-tab-dot"></span><span class="ar-tab-title">Why Argon Exists</span></div>
-              <div class="ar-tab" data-tab="1"><span class="ar-tab-dot"></span><span class="ar-tab-title">Zero Servers</span></div>
-              <div class="ar-tab" data-tab="2"><span class="ar-tab-dot"></span><span class="ar-tab-title">Userscripts Folder</span></div>
-            </div>
-            <div class="ar-side-footer">
-              <span>Local only</span>
-              <span id="stage-theme-name">Obsidian</span>
-            </div>
-          </aside>
-
-          <div class="ar-topbar">
-            <div class="ar-horiz-strip" id="stage-htabs">
-              <div class="ar-htab active" data-tab="0"><span class="ar-tab-dot"></span>Why Argon Exists</div>
-              <div class="ar-htab" data-tab="1"><span class="ar-tab-dot"></span>Zero Servers</div>
-              <div class="ar-htab" data-tab="2"><span class="ar-tab-dot"></span>Userscripts Folder</div>
-            </div>
-
-            <div class="ar-top-row">
-              <button class="ar-icon-btn" type="button" aria-label="Back">
-                <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
-              </button>
-              <button class="ar-icon-btn" type="button" aria-label="Forward">
-                <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
-              </button>
-              <button class="ar-icon-btn" type="button" aria-label="Reload" id="stage-reload">
-                <svg viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
-              </button>
-
-              <div class="ar-url-pill" id="stage-url-pill">
-                <span class="ar-shield" title="Ads & trackers blocked">
-                  <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-                  <span id="stage-shield-num">14</span>
-                </span>
-                <div class="ar-url-text" id="stage-url">argon.local<span>/notes</span></div>
-                <div class="ar-load-line"></div>
+              <div class="br-tabs">
+                <button type="button" class="br-tab active" data-tab="0">Why Argon Exists</button>
+                <button type="button" class="br-tab" data-tab="1">Zero Servers</button>
+                <button type="button" class="br-tab" data-tab="2">Userscripts Folder</button>
               </div>
-
-              <button class="ar-icon-btn" type="button" id="stage-split-btn" title="Toggle Split View">
-                <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="12" y1="4" x2="12" y2="20"/></svg>
-              </button>
-
-              <div class="ar-dl-pill" id="stage-dl-pill" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><path d="M12 4v12"/><polyline points="7 12 12 17 17 12"/><path d="M5 20h14"/></svg>
-                <span id="stage-dl-pct">100%</span>
+              <div class="br-side-foot">
+                <span>Local only</span>
+                <span>0 servers</span>
               </div>
+            </aside>
 
-              <div class="ar-win-controls" aria-hidden="true">
-                <span class="ar-win-dot"><svg viewBox="0 0 12 12"><line x1="2" y1="6" x2="10" y2="6"/></svg></span>
-                <span class="ar-win-dot"><svg viewBox="0 0 12 12"><rect x="2.2" y="2.2" width="7.6" height="7.6"/></svg></span>
-                <span class="ar-win-dot"><svg viewBox="0 0 12 12"><line x1="2.5" y1="2.5" x2="9.5" y2="9.5"/><line x1="9.5" y1="2.5" x2="2.5" y2="9.5"/></svg></span>
+            <div class="br-topbar">
+              <div class="br-htabs">
+                <button type="button" class="br-htab active" data-tab="0">Why Argon Exists</button>
+                <button type="button" class="br-htab" data-tab="1">Zero Servers</button>
+                <button type="button" class="br-htab" data-tab="2">Userscripts Folder</button>
               </div>
-            </div>
-          </div>
-
-          <div class="ar-viewport">
-            <div class="ar-pane" id="stage-pane-left">
-              <div>
-                <div class="doc-kicker" id="doc-kicker">NOTE &middot; ELEMENT 18</div>
-                <div class="doc-title" id="doc-title">An inert gas doesn&rsquo;t react with anything. Neither should your browser.</div>
-                <p class="doc-p" id="doc-body">
-                  Every browser eventually tries to sell you something&mdash;an AI assistant, a crypto wallet, a VPN, a news feed, or your own data. Argon just opens web pages and stays quiet.
-                </p>
-                <div class="doc-lines">
-                  <div class="doc-line"></div>
-                  <div class="doc-line" style="width: 78%;"></div>
+              <div class="br-top-row">
+                <div class="br-url">
+                  <span id="stage-url">argon.local<span class="br-url-path">/notes</span></span>
+                  <span class="br-shield" id="stage-shield">14 blocked</span>
                 </div>
               </div>
-              <div class="doc-meta-row">
-                <span id="doc-foot-l">14 ads &amp; trackers blocked</span>
-                <span id="doc-foot-r">Ctrl+\ Split &middot; Ctrl+K Palette</span>
-              </div>
             </div>
 
-            <div class="ar-split-divider" id="stage-divider" title="Drag to resize split panes">
-              <div class="ar-split-handle"></div>
-            </div>
-
-            <div class="ar-pane ar-pane-right">
-              <div class="ar-pane-right-inner">
+            <div class="br-viewport">
+              <div class="br-pane">
                 <div>
-                  <div class="doc-kicker">SPLIT VIEW &middot; SIDE BY SIDE</div>
-                  <div class="doc-title">The short version.</div>
-                  <div class="doc-list">
-                    <div><span>Servers contacted</span><span>0</span></div>
-                    <div><span>Built-in ad blocker</span><span>~85%</span></div>
-                    <div><span>Installer size</span><span>7.85 MB</span></div>
-                    <div><span>Chrome extensions</span><span>Never</span></div>
+                  <div class="br-doc-kicker" id="doc-kicker">NOTE &middot; ELEMENT 18</div>
+                  <div class="br-doc-title" id="doc-title">An inert gas doesn&rsquo;t react with anything. Neither should your browser.</div>
+                  <p class="br-doc-body" id="doc-body">
+                    Every browser eventually tries to sell you something&mdash;an AI assistant, a crypto wallet, a VPN, a news feed, or your own data. Argon just opens web pages and stays quiet.
+                  </p>
+                </div>
+                <div class="br-doc-foot">
+                  <span id="doc-foot-l">14 ads &amp; trackers blocked</span>
+                  <span>Ctrl+\ Split &middot; Ctrl+K Palette</span>
+                </div>
+              </div>
+
+              <div class="br-pane br-pane-right">
+                <div>
+                  <div class="br-doc-kicker">SPLIT VIEW &middot; SIDE BY SIDE</div>
+                  <div class="br-doc-title">The short version.</div>
+                  <div class="br-spec-list">
+                    <div class="br-spec-row"><span>Servers contacted</span><strong>0</strong></div>
+                    <div class="br-spec-row"><span>Built-in ad blocker</span><strong>~85%</strong></div>
+                    <div class="br-spec-row"><span>Installer size</span><strong class="js-bar-size">3.01 MB</strong></div>
+                    <div class="br-spec-row"><span>Chrome extensions</span><strong>Never</strong></div>
                   </div>
                 </div>
-                <div class="doc-meta-row">
-                  <span>Drag divider to resize</span>
+                <div class="br-doc-foot">
+                  <span>Side by side</span>
                   <span>Ctrl+\</span>
                 </div>
               </div>
             </div>
           </div>
 
-          <div class="ar-palette-backdrop" id="stage-palette-backdrop">
-            <div class="ar-palette">
-              <div class="ar-palette-head">
-                <span style="opacity:0.45;">&#10022;</span>
-                <span><span id="palette-typed"></span><span class="ar-palette-caret"></span></span>
-              </div>
-              <div class="ar-palette-list">
-                <div class="ar-palette-item selected" data-cmd="split">
-                  <span>Toggle Split View</span>
-                  <span class="ar-kbd">Ctrl+\</span>
-                </div>
-                <div class="ar-palette-item" data-cmd="compact">
-                  <span>Switch to Compact Bar</span>
-                  <span class="ar-kbd">38px</span>
-                </div>
-                <div class="ar-palette-item" data-cmd="porcelain">
-                  <span>Theme: Porcelain Light</span>
-                  <span class="ar-kbd">Style</span>
-                </div>
-                <div class="ar-palette-item" data-cmd="obsidian">
-                  <span>Theme: Obsidian Dark</span>
-                  <span class="ar-kbd">Style</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-        </div>
-
-        <div class="stage-controls">
-          <div class="control-group" role="group" aria-label="Browser layout and behavior">
-            <button type="button" class="ctrl-btn active" data-action="vertical">Vertical</button>
-            <button type="button" class="ctrl-btn" data-action="horizontal">Horizontal</button>
-            <button type="button" class="ctrl-btn" data-action="compact">Compact</button>
-            <button type="button" class="ctrl-btn" data-action="split">Split View</button>
-            <button type="button" class="ctrl-btn" data-action="palette">Command Palette</button>
-          </div>
-          <div class="theme-swatches" role="group" aria-label="Argon themes">
-            <span class="theme-label">Theme</span>
-            <button type="button" class="swatch active" data-set-theme="obsidian" title="Obsidian" style="background:#0a0a0f;"></button>
-            <button type="button" class="swatch" data-set-theme="midnight" title="Midnight" style="background:#132548;"></button>
-            <button type="button" class="swatch" data-set-theme="forest" title="Forest" style="background:#102b22;"></button>
-            <button type="button" class="swatch" data-set-theme="ember" title="Ember" style="background:#381e19;"></button>
-            <button type="button" class="swatch" data-set-theme="amethyst" title="Amethyst" style="background:#261842;"></button>
-            <button type="button" class="swatch" data-set-theme="porcelain" title="Porcelain" style="background:#f2f4f8;"></button>
+          <div class="preview-controls" role="group" aria-label="Browser layout preview">
+            <button type="button" class="seg-btn active" data-layout="vertical">Vertical</button>
+            <button type="button" class="seg-btn" data-layout="horizontal">Horizontal</button>
+            <button type="button" class="seg-btn" data-layout="compact">Compact</button>
+            <button type="button" class="seg-btn" data-split-toggle>Split View</button>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="editorial" id="why">
+    <section class="statement-section" aria-label="Design spec">
+      <div class="wrap">
+        <p class="statement-text" id="scroll-statement">
+          Argon is a colorless, odorless gas that refuses to react with anything. That&rsquo;s the entire design spec.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" id="why">
       <div class="wrap section-grid">
         <div class="section-aside reveal">
           <h2>Named after an inert gas.</h2>
           <p>
-            Argon is a colorless, odorless gas that refuses to react with anything. That&rsquo;s the entire design spec.
+            Open a page, read it, close it, and enjoy the snappy speed you get.
           </p>
         </div>
 
         <div>
-          <div class="story-block reveal">
+          <div class="story reveal">
             <p>
               I installed another certain gas-named &ldquo;zero-bloat private&rdquo; browser everyone online swore was perfect. During the honeymoon phase, it really felt like it. A few months later, the same Chromium baggage crept right back in and put me back at square one with a glorified Chevrolet Vega (aka bad).
             </p>
@@ -1843,32 +1115,28 @@
             </p>
           </div>
 
-          <div class="ledger">
-            <div class="ledger-row reveal">
-              <span class="ledger-num">01</span>
-              <span class="ledger-title">Connects to 0 servers</span>
-              <p class="ledger-desc">
+          <div class="spec-list">
+            <div class="spec-row reveal" style="--stagger: 0ms;">
+              <span class="spec-title">Connects to 0 servers</span>
+              <p class="spec-desc">
                 No telemetry, no account login, no background updater pinging home, no &ldquo;trending stories&rdquo; or &ldquo;must-read political events&rdquo; on your new tab page. Unless you type a URL, Argon talks to nobody.
               </p>
             </div>
-            <div class="ledger-row reveal">
-              <span class="ledger-num">02</span>
-              <span class="ledger-title">Built-in ad blocker</span>
-              <p class="ledger-desc">
+            <div class="spec-row reveal" style="--stagger: 60ms;">
+              <span class="spec-title">Built-in ad blocker</span>
+              <p class="spec-desc">
                 Ships directly inside the browser with around 85% accuracy against ads and trackers. It is not perfect, but requires 0 extra setup and adds 0 overhead!
               </p>
             </div>
-            <div class="ledger-row reveal">
-              <span class="ledger-num">03</span>
-              <span class="ledger-title">Userscripts &amp; small tools</span>
-              <p class="ledger-desc">
+            <div class="spec-row reveal" style="--stagger: 120ms;">
+              <span class="spec-title">Userscripts &amp; small tools</span>
+              <p class="spec-desc">
                 To make up for the lack of heavy bloated Chromium helpers to run Chromium extensions (such a crime), you can drop plain JavaScript userscripts into a folder whenever you want to tweak a site. OR just use built-in Argon Plugins to control video, recognize audio, blah blah blah accessibility accessibility.
               </p>
             </div>
-            <div class="ledger-row reveal">
-              <span class="ledger-num">04</span>
-              <span class="ledger-title">Letting you choose what out-of-sight means to you</span>
-              <p class="ledger-desc">
+            <div class="spec-row reveal" style="--stagger: 180ms;">
+              <span class="spec-title">Letting you choose what out-of-sight means to you</span>
+              <p class="spec-desc">
                 Use a vertical sidebar, horizontal tabs, or collapse everything into a single <code>38px</code> bar. Split two pages side by side with <code>Ctrl+\</code> or jump anywhere with <code>Ctrl+K</code>, really simple stuff the other gas-named browser lacked.
               </p>
             </div>
@@ -1877,7 +1145,7 @@
       </div>
     </section>
 
-    <section class="editorial" id="honesty">
+    <section class="section alt" id="honesty">
       <div class="wrap section-grid">
         <div class="section-aside reveal">
           <h2>What it doesn&rsquo;t have.</h2>
@@ -1886,32 +1154,28 @@
           </p>
         </div>
 
-        <div class="ledger">
-          <div class="ledger-row reveal">
-            <span class="ledger-num is-no">&times;</span>
-            <span class="ledger-title">No Chrome extensions&mdash;EVER</span>
-            <p class="ledger-desc">
+        <div class="spec-list">
+          <div class="spec-row reveal" style="--stagger: 0ms;">
+            <span class="spec-title">No Chrome extensions&mdash;EVER</span>
+            <p class="spec-desc">
               Supporting the Chrome extension store means dragging in the exact heavy bullshit runtime and background workers I built Argon to avoid. It isn&rsquo;t supported and won&rsquo;t be (sorry folks). If you need Chrome extensions in your day-to-day, Argon might not be for you. If you just want ad blocking and userscripts without the slowdown, that&rsquo;s what I made this for.
             </p>
           </div>
-          <div class="ledger-row reveal">
-            <span class="ledger-num is-no">&times;</span>
-            <span class="ledger-title">No AI, news, or cryptowallets whatsoever</span>
-            <p class="ledger-desc">
+          <div class="spec-row reveal" style="--stagger: 60ms;">
+            <span class="spec-title">No AI, news, or cryptowallets whatsoever</span>
+            <p class="spec-desc">
               Need I even explain this one? Imagine wanting to look at cute cats and getting a stupid popup about an AI sidebar that tells you &ldquo;Ah! That is the rare Sunda Clouded Leopard species, want to know more?&rdquo;
             </p>
           </div>
-          <div class="ledger-row reveal">
-            <span class="ledger-num is-no">&times;</span>
-            <span class="ledger-title">No cloud sync or accounts</span>
-            <p class="ledger-desc">
+          <div class="spec-row reveal" style="--stagger: 120ms;">
+            <span class="spec-title">No cloud sync or accounts</span>
+            <p class="spec-desc">
               Also quite self-explanatory. Your bookmarks, history, and encrypted password vault stay on your own drive. Nothing is synced to a server because Argon doesn&rsquo;t have one (nor can I afford one).
             </p>
           </div>
-          <div class="ledger-row reveal">
-            <span class="ledger-num is-no">&times;</span>
-            <span class="ledger-title">Ad-blocking isn&rsquo;t a 100% miracle</span>
-            <p class="ledger-desc">
+          <div class="spec-row reveal" style="--stagger: 180ms;">
+            <span class="spec-title">Ad-blocking isn&rsquo;t a 100% miracle</span>
+            <p class="spec-desc">
               The built-in blocker catches about 85% of ads and trackers. It won&rsquo;t beat a hand-tuned uBlock setup on every corner of the web, and I&rsquo;d rather be upfront about that than pretend it&rsquo;s magic.
             </p>
           </div>
@@ -1919,31 +1183,35 @@
       </div>
     </section>
 
-    <section class="editorial" id="footprint">
+    <section class="section" id="footprint">
       <div class="wrap section-grid">
         <div class="section-aside reveal">
-          <h2>7.8 megabytes baby!</h2>
+          <h2>3 megabytes baby!</h2>
           <p>
             Windows already has a modern web engine installed. So why not abuse the fact rather than install just another 300mb Chromium build?!
           </p>
         </div>
 
         <div>
-          <div class="footprint-bars reveal" id="footprint-bars">
-            <div class="bar-row">
-              <div class="bar-head">
-                <span class="bar-name">Typical Chromium browser (boooooo!)</span>
+          <div class="bars reveal" id="footprint-bars">
+            <div class="bar-item">
+              <div class="bar-top">
+                <span class="bar-label">Typical Chromium browser (boooooo!)</span>
                 <span class="bar-val">~320 MB</span>
               </div>
-              <div class="bar-track"><div class="bar-fill" data-width="100%"></div></div>
+              <div class="bar-track">
+                <div class="bar-fill" data-width="100%"></div>
+              </div>
             </div>
 
-            <div class="bar-row is-argon">
-              <div class="bar-head">
-                <span class="bar-name">Argon (ArgonSetup.exe)</span>
-                <span class="bar-val js-bar-size">7.85 MB</span>
+            <div class="bar-item is-argon">
+              <div class="bar-top">
+                <span class="bar-label">Argon (ArgonSetup.exe)</span>
+                <span class="bar-val js-bar-size">3.01 MB</span>
               </div>
-              <div class="bar-track"><div class="bar-fill" data-width="2.4375%"></div></div>
+              <div class="bar-track">
+                <div class="bar-fill" data-width="0.94%"></div>
+              </div>
             </div>
           </div>
 
@@ -1957,20 +1225,20 @@
     <section class="closing">
       <div class="wrap reveal">
         <h2>Just browse.</h2>
-        <p style="margin-top:16px;">
+        <p class="closing-copy">
           Why let your current browser stall you while Argon takes mere seconds to install? Installer AND Portable!
         </p>
-        <p style="margin-top:12px;font-size:13.5px;color:var(--ink-dim);max-width:520px;">
-          Argon is currently in Open Alpha (<span id="alpha-egg" style="font-family:var(--font-mono);color:var(--ink-muted);cursor:pointer;" title="⁴He²⁺">&alpha;</span>&mdash;no relation to the other gas). Expect updates, bug fixes, and requested features as people use it. No ads or marketing budget here, so sharing it with a friend genuinely helps a lot.
+        <p class="closing-alpha">
+          Argon is currently in Open Alpha (&alpha;&mdash;no relation to the other gas). Expect updates, bug fixes, and requested features as people use it. No ads or marketing budget here, so sharing it with a friend genuinely helps a lot.
         </p>
         <div class="hero-actions" style="opacity:1;transform:none;animation:none;margin-top:28px;">
-          <a href="./ArgonSetup.exe" download="ArgonSetup.exe" class="btn-download js-dl-primary">
+          <a href="./ArgonSetup.exe" download="ArgonSetup.exe" class="btn-primary js-dl-primary">
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path d="M12 4v12" />
               <polyline points="7 12 12 17 17 12" />
               <path d="M5 20h14" />
             </svg>
-            <span class="js-dl-label">Download Argon already!</span>
+            <span>Download Argon already!</span>
           </a>
           <div class="dl-meta">
             <span class="dl-meta-main">Updated Windows 10 &amp; 11 (x64) &middot; MIT License</span>
@@ -1983,19 +1251,17 @@
 
   <footer class="site-foot">
     <div class="wrap foot-inner">
-      <span>Made by <strong style="color:var(--ink-muted);font-weight:500;">Smilertron</strong></span>
-      <span>Have feedback? Contact <span style="font-family:var(--font-mono);color:var(--ink-muted);">smilertron</span> on Discord.</span>
+      <span>Made by <strong>Smilertron</strong></span>
+      <span>Have feedback? Contact <strong style="font-family:var(--font-mono);">smilertron</strong> on Discord.</span>
     </div>
   </footer>
 
-  <div class="chem-whisper" id="chem-whisper" aria-hidden="true"></div>
-
   <script>
     (() => {
+      // Probe live file sizes when served over HTTP(S)
       const primaryLinks = document.querySelectorAll(".js-dl-primary");
-      const portableLinks = document.querySelectorAll(".js-dl-portable");
       const metaEl = document.querySelector(".js-dl-meta");
-      const barSizeEl = document.querySelector(".js-bar-size");
+      const barSizeEls = document.querySelectorAll(".js-bar-size");
 
       function formatMB(bytes) {
         return (bytes / (1024 * 1024)).toFixed(2) + " MB";
@@ -2010,72 +1276,36 @@
             if (len > 0) {
               const mb = formatMB(len);
               if (metaEl) metaEl.textContent = `ArgonSetup.exe \u00B7 ${mb} \u00B7 No admin required`;
-              if (barSizeEl) barSizeEl.textContent = mb;
+              barSizeEls.forEach((el) => { el.textContent = mb; });
             }
             return;
           }
           res = await fetch("./Argon_Portable.zip", { method: "HEAD" });
           if (res.ok) {
             const len = Number(res.headers.get("content-length"));
-            const mb = len > 0 ? formatMB(len) : "7.85 MB";
+            const mb = len > 0 ? formatMB(len) : "1.31 MB";
             primaryLinks.forEach((a) => {
               a.setAttribute("href", "./Argon_Portable.zip");
               a.setAttribute("download", "Argon_Portable.zip");
             });
             if (metaEl) metaEl.textContent = `Argon_Portable.zip \u00B7 ${mb} \u00B7 Portable build`;
-            if (barSizeEl) barSizeEl.textContent = mb;
+            barSizeEls.forEach((el) => { el.textContent = mb; });
           }
-        } catch (_) {
-        }
+        } catch (_) {}
       }
       probeRootExe();
 
-      const stageDlPill = document.getElementById("stage-dl-pill");
-      const stageDlPct = document.getElementById("stage-dl-pct");
-      let dlPreviewIv = null;
-      let dlPreviewHideTimer = null;
-      function triggerDlPreview() {
-        if (!stageDlPill || !stageDlPct) return;
-        clearInterval(dlPreviewIv);
-        clearTimeout(dlPreviewHideTimer);
-        stageDlPill.classList.add("visible");
-        let p = 12;
-        stageDlPct.textContent = p + "%";
-        dlPreviewIv = setInterval(() => {
-          p += 22;
-          if (p >= 100) {
-            stageDlPct.textContent = "100%";
-            clearInterval(dlPreviewIv);
-            dlPreviewHideTimer = setTimeout(() => stageDlPill.classList.remove("visible"), 2400);
-          } else {
-            stageDlPct.textContent = p + "%";
-          }
-        }, 160);
-      }
-
-      [...primaryLinks, ...portableLinks].forEach((link) => {
-        link.addEventListener("click", () => {
-          triggerDlPreview();
-        });
-      });
-
+      // Quiet, user-driven browser preview
       const stage = document.getElementById("stage");
-      const urlPill = document.getElementById("stage-url-pill");
       const urlEl = document.getElementById("stage-url");
-      const shieldNum = document.getElementById("stage-shield-num");
-      const themeNameEl = document.getElementById("stage-theme-name");
+      const shieldEl = document.getElementById("stage-shield");
       const docKicker = document.getElementById("doc-kicker");
       const docTitle = document.getElementById("doc-title");
       const docBody = document.getElementById("doc-body");
       const docFootL = document.getElementById("doc-foot-l");
-      const paletteTyped = document.getElementById("palette-typed");
-      const splitBtn = document.getElementById("stage-split-btn");
-      const ctrlBtns = document.querySelectorAll(".ctrl-btn");
-      const swatches = document.querySelectorAll(".swatch");
 
       const tabsData = [
         {
-          url: "argon.local",
           path: "/notes",
           shield: 14,
           kicker: "NOTE \u00B7 ELEMENT 18",
@@ -2083,7 +1313,6 @@
           body: "Every browser eventually tries to sell you something\u2014an AI assistant, a crypto wallet, a VPN, a news feed, or your own data. Argon just opens web pages and stays quiet."
         },
         {
-          url: "argon.local",
           path: "/network",
           shield: 0,
           kicker: "NETWORK \u00B7 0 SERVERS",
@@ -2091,7 +1320,6 @@
           body: "Unless you actually type an address or click a link, Argon makes zero network requests. Your bookmarks, history, and passwords never leave your computer."
         },
         {
-          url: "argon.local",
           path: "/userscripts",
           shield: 9,
           kicker: "TOOLS \u00B7 ON DEMAND",
@@ -2100,214 +1328,78 @@
         }
       ];
 
-      let userInteracted = false;
-      let autoTimer = null;
-      let typeTimer = null;
-
-      function stopAutoDemo() {
-        userInteracted = true;
-        if (autoTimer) clearTimeout(autoTimer);
-      }
-
-      function pulseLoad() {
-        urlPill.classList.remove("loading");
-        void urlPill.offsetWidth;
-        urlPill.classList.add("loading");
-        setTimeout(() => urlPill.classList.remove("loading"), 820);
-      }
-
-      function selectTab(idx) {
-        const t = tabsData[idx] || tabsData[0];
-        document.querySelectorAll("[data-tab]").forEach((el) => {
-          el.classList.toggle("active", Number(el.dataset.tab) === idx);
-        });
-        urlEl.innerHTML = `${t.url}<span>${t.path}</span>`;
-        shieldNum.textContent = String(t.shield);
-        docKicker.textContent = t.kicker;
-        docTitle.textContent = t.title;
-        docBody.textContent = t.body;
-        docFootL.textContent = t.shield > 0
-          ? `${t.shield} ads & trackers blocked`
-          : "0 background requests";
-        pulseLoad();
-      }
-
-      function setLayout(mode) {
-        stage.classList.remove("mode-horizontal", "mode-compact");
-        if (mode === "horizontal") stage.classList.add("mode-horizontal");
-        if (mode === "compact") stage.classList.add("mode-compact");
-        updateCtrlStates();
-      }
-
-      function setSplit(open) {
-        if (!open) {
-          paneRight.style.flexBasis = "";
-        }
-        stage.classList.toggle("split-open", open);
-        splitBtn.classList.toggle("active", open);
-        updateCtrlStates();
-      }
-
-      function setPalette(open, text = "Toggle Split View") {
-        stage.classList.toggle("palette-open", open);
-        clearInterval(typeTimer);
-        if (open) {
-          paletteTyped.textContent = "";
-          let i = 0;
-          typeTimer = setInterval(() => {
-            i++;
-            paletteTyped.textContent = text.slice(0, i);
-            if (i >= text.length) clearInterval(typeTimer);
-          }, 42);
-        }
-        updateCtrlStates();
-      }
-
-      function setTheme(name) {
-        stage.dataset.theme = name;
-        themeNameEl.textContent = name.charAt(0).toUpperCase() + name.slice(1);
-        swatches.forEach((s) => s.classList.toggle("active", s.dataset.setTheme === name));
-      }
-
-      function updateCtrlStates() {
-        const isHoriz = stage.classList.contains("mode-horizontal");
-        const isCompact = stage.classList.contains("mode-compact");
-        const isVert = !isHoriz && !isCompact;
-        const isSplit = stage.classList.contains("split-open");
-        const isPalette = stage.classList.contains("palette-open");
-
-        ctrlBtns.forEach((btn) => {
-          const a = btn.dataset.action;
-          const active =
-            (a === "vertical" && isVert) ||
-            (a === "horizontal" && isHoriz) ||
-            (a === "compact" && isCompact) ||
-            (a === "split" && isSplit) ||
-            (a === "palette" && isPalette);
-          btn.classList.toggle("active", active);
-        });
-      }
-
-      document.querySelectorAll("[data-tab]").forEach((el) => {
-        el.addEventListener("click", () => {
-          stopAutoDemo();
-          selectTab(Number(el.dataset.tab));
-        });
-      });
-
-      document.getElementById("stage-reload").addEventListener("click", () => {
-        stopAutoDemo();
-        pulseLoad();
-      });
-
-      splitBtn.addEventListener("click", () => {
-        stopAutoDemo();
-        setSplit(!stage.classList.contains("split-open"));
-      });
-
-      document.getElementById("stage-newtab").addEventListener("click", () => {
-        stopAutoDemo();
-        const cur = Number(document.querySelector("#stage-vtabs .ar-tab.active")?.dataset.tab || 0);
-        selectTab((cur + 1) % tabsData.length);
-      });
-
-      document.getElementById("stage-palette-backdrop").addEventListener("click", (e) => {
-        if (e.target.id === "stage-palette-backdrop") {
-          stopAutoDemo();
-          setPalette(false);
-        }
-      });
-
-      document.querySelectorAll(".ar-palette-item").forEach((item) => {
-        item.addEventListener("click", () => {
-          stopAutoDemo();
-          const cmd = item.dataset.cmd;
-          setPalette(false);
-          if (cmd === "split") setSplit(!stage.classList.contains("split-open"));
-          if (cmd === "compact") setLayout("compact");
-          if (cmd === "porcelain") setTheme("porcelain");
-          if (cmd === "obsidian") setTheme("obsidian");
-        });
-      });
-
-      ctrlBtns.forEach((btn) => {
+      document.querySelectorAll("[data-tab]").forEach((btn) => {
         btn.addEventListener("click", () => {
-          stopAutoDemo();
-          const a = btn.dataset.action;
-          if (a === "vertical" || a === "horizontal" || a === "compact") {
-            setPalette(false);
-            setLayout(a);
-          } else if (a === "split") {
-            setPalette(false);
-            setSplit(!stage.classList.contains("split-open"));
-          } else if (a === "palette") {
-            setPalette(!stage.classList.contains("palette-open"), "split view");
+          const idx = Number(btn.dataset.tab);
+          const t = tabsData[idx] || tabsData[0];
+          document.querySelectorAll("[data-tab]").forEach((el) => {
+            el.classList.toggle("active", Number(el.dataset.tab) === idx);
+          });
+          urlEl.innerHTML = `argon.local<span class="br-url-path">${t.path}</span>`;
+          shieldEl.textContent = t.shield > 0 ? `${t.shield} blocked` : "0 requests";
+          docKicker.textContent = t.kicker;
+          docTitle.textContent = t.title;
+          docBody.textContent = t.body;
+          docFootL.textContent = t.shield > 0 ? `${t.shield} ads & trackers blocked` : "0 background requests";
+        });
+      });
+
+      const layoutBtns = document.querySelectorAll("[data-layout]");
+      layoutBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const mode = btn.dataset.layout;
+          stage.classList.remove("mode-horizontal", "mode-compact");
+          if (mode === "horizontal") stage.classList.add("mode-horizontal");
+          if (mode === "compact") stage.classList.add("mode-compact");
+          layoutBtns.forEach((b) => b.classList.toggle("active", b === btn));
+        });
+      });
+
+      const splitToggle = document.querySelector("[data-split-toggle]");
+      if (splitToggle) {
+        splitToggle.addEventListener("click", () => {
+          const isOpen = stage.classList.toggle("split-open");
+          splitToggle.classList.toggle("active", isOpen);
+        });
+      }
+
+      // Apple-style scroll-illuminated text
+      const statementEl = document.getElementById("scroll-statement");
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      if (statementEl && !reducedMotion) {
+        const words = statementEl.textContent.trim().split(/\s+/);
+        statementEl.innerHTML = words
+          .map((w) => `<span class="scroll-word">${w}</span>`)
+          .join(" ");
+        const wordEls = Array.from(statementEl.querySelectorAll(".scroll-word"));
+
+        let ticking = false;
+        function updateStatement() {
+          ticking = false;
+          const rect = statementEl.getBoundingClientRect();
+          const vh = window.innerHeight || 800;
+          const start = vh * 0.84;
+          const end = vh * 0.28;
+          const progress = Math.max(0, Math.min(1, (start - rect.top) / (start - end + rect.height * 0.35)));
+          const litCount = Math.round(progress * wordEls.length);
+
+          for (let i = 0; i < wordEls.length; i++) {
+            wordEls[i].classList.toggle("lit", i < litCount);
           }
-        });
-      });
+        }
 
-      swatches.forEach((sw) => {
-        sw.addEventListener("click", () => {
-          stopAutoDemo();
-          setTheme(sw.dataset.setTheme);
-        });
-      });
-
-      const divider = document.getElementById("stage-divider");
-      const paneRight = document.querySelector(".ar-pane-right");
-      const viewport = document.querySelector(".ar-viewport");
-      let dragging = false;
-
-      divider.addEventListener("pointerdown", (e) => {
-        if (!stage.classList.contains("split-open")) return;
-        stopAutoDemo();
-        dragging = true;
-        divider.setPointerCapture(e.pointerId);
-        paneRight.style.transition = "none";
-      });
-
-      function endDrag() {
-        if (!dragging) return;
-        dragging = false;
-        paneRight.style.transition = "";
+        window.addEventListener("scroll", () => {
+          if (!ticking) {
+            ticking = true;
+            requestAnimationFrame(updateStatement);
+          }
+        }, { passive: true });
+        window.addEventListener("resize", updateStatement, { passive: true });
+        updateStatement();
       }
 
-      divider.addEventListener("pointermove", (e) => {
-        if (!dragging) return;
-        const rect = viewport.getBoundingClientRect();
-        const rightPct = ((rect.right - e.clientX) / rect.width) * 100;
-        const clamped = Math.max(26, Math.min(60, rightPct));
-        paneRight.style.flexBasis = clamped + "%";
-      });
-
-      divider.addEventListener("pointerup", endDrag);
-      divider.addEventListener("pointercancel", endDrag);
-
-      const choreography = [
-        () => { setPalette(false); setLayout("vertical"); setSplit(false); setTheme("obsidian"); selectTab(0); },
-        () => { setSplit(true); },
-        () => { setSplit(false); setLayout("compact"); selectTab(1); },
-        () => { setLayout("vertical"); setPalette(true, "switch theme"); },
-        () => { setPalette(false); setTheme("porcelain"); selectTab(2); },
-        () => { setTheme("ember"); setSplit(true); },
-        () => { setSplit(false); setTheme("obsidian"); setLayout("vertical"); selectTab(0); }
-      ];
-
-      let step = 0;
-      function runChoreography() {
-        if (userInteracted) return;
-        autoTimer = setTimeout(() => {
-          if (userInteracted) return;
-          step = (step + 1) % choreography.length;
-          choreography[step]();
-          runChoreography();
-        }, 3600);
-      }
-
-      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        runChoreography();
-      }
-
+      // Smooth viewport reveals
       const reveals = document.querySelectorAll(".reveal");
       const io = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
@@ -2320,96 +1412,9 @@
           }
           io.unobserve(entry.target);
         });
-      }, { threshold: 0.16 });
+      }, { threshold: 0.14 });
 
       reveals.forEach((el) => io.observe(el));
-
-      const specimen = document.getElementById("ar-specimen");
-      const specimenState = document.getElementById("specimen-state");
-      const navMass = document.getElementById("nav-mass");
-      const whisper = document.getElementById("chem-whisper");
-      let ionTimer = null;
-      let whisperTimer = null;
-
-      function showWhisper(text) {
-        if (!whisper) return;
-        whisper.textContent = text;
-        whisper.classList.add("show");
-        clearTimeout(whisperTimer);
-        whisperTimer = setTimeout(() => whisper.classList.remove("show"), 3200);
-      }
-
-      const arStates = [
-        { tag: "451.1 nm", note: "Ar* \u2192 Ar + h\u03BD (451.1 nm violet discharge)" },
-        { tag: "-185.85 \u00B0C", note: "Boiling point of liquid Argon: 87.30 K" },
-        { tag: "0.934% AIR", note: "Third most abundant gas in Earth\u2019s atmosphere" },
-        { tag: "1894", note: "Isolated by Lord Rayleigh & William Ramsay, 1894" },
-        { tag: "2\u20138\u20138", note: "Full valence shell \u2014 chemically refuses to react" },
-        { tag: "INERT", note: "Back to ground state. Zero reactions." }
-      ];
-      let arIdx = 0;
-
-      function triggerDischarge(customNote) {
-        if (specimen) specimen.classList.add("ionized");
-        if (stage) stage.classList.add("ionized");
-        clearTimeout(ionTimer);
-        ionTimer = setTimeout(() => {
-          if (specimen) specimen.classList.remove("ionized");
-          if (stage) stage.classList.remove("ionized");
-          if (specimenState && arStates[arIdx]?.tag === "451.1 nm") {
-            specimenState.textContent = "INERT";
-          }
-        }, 3200);
-        if (customNote) showWhisper(customNote);
-      }
-
-      if (specimen) {
-        specimen.addEventListener("click", () => {
-          const item = arStates[arIdx];
-          if (specimenState) specimenState.textContent = item.tag;
-          triggerDischarge(item.note);
-          arIdx = (arIdx + 1) % arStates.length;
-        });
-      }
-
-      if (navMass) {
-        const constants = ["39.948 u", "-185.85 \u00B0C bp", "0.934% atm", "1.784 g/L", "Z = 18"];
-        let ci = 0;
-        navMass.addEventListener("click", (e) => {
-          e.preventDefault();
-          e.stopPropagation();
-          ci = (ci + 1) % constants.length;
-          navMass.textContent = constants[ci];
-        });
-      }
-
-      const alphaEgg = document.getElementById("alpha-egg");
-      if (alphaEgg) {
-        alphaEgg.addEventListener("click", () => {
-          showWhisper("\u03B1 = \u2074He\u00B2\u207A \u2014 2 protons, 2 neutrons, 0 bloat");
-        });
-      }
-
-      let keyBuf = "";
-      window.addEventListener("keydown", (e) => {
-        if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
-        if (e.key.length === 1) {
-          keyBuf = (keyBuf + e.key.toLowerCase()).slice(-8);
-          if (keyBuf.endsWith("argon") || keyBuf.endsWith("18")) {
-            if (specimenState) specimenState.textContent = "451.1 nm";
-            triggerDischarge("Ar* \u2192 Ar + h\u03BD (451.1 nm)");
-            keyBuf = "";
-          }
-        }
-      });
-
-      if (typeof console !== "undefined" && console.log) {
-        console.log(
-          "%c 18  Ar %c 39.948 u  [Ne] 3s\u00B2 3p\u2076 \u2014 Zero reactions. Zero servers.",
-          "background:#14141a;color:#ededf0;border:1px solid #333;padding:3px 6px;font-weight:600;border-radius:4px;",
-          "color:#9a9aa6;padding-left:6px;"
-        );
-      }
     })();
   </script>
 </body>
